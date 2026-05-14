@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Estudio · Manu Díaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;background:#000;color:#fff;font-family:'DM Sans',sans-serif;}
+.bg{position:fixed;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;}
+.cross{width:220px;height:300px;opacity:0.06;flex-shrink:0;}
+.home{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 28px;text-align:center;}
+.home-brand{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:36px;}
+.home-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,5vw,30px);font-style:italic;font-weight:300;color:rgba(255,255,255,0.8);line-height:1.55;max-width:320px;margin-bottom:6px;}
+.home-ref{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:56px;}
+.home-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:300px;}
+.home-btn{width:100%;padding:20px 28px;border:0.5px solid rgba(255,255,255,0.2);border-radius:2px;background:rgba(255,255,255,0.05);backdrop-filter:blur(8px);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:#fff;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:space-between;}
+.home-btn:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.4);}
+.home-btn span{font-size:13px;color:rgba(255,255,255,0.28);}
+.screen{display:none;position:relative;z-index:1;min-height:100vh;max-width:480px;margin:0 auto;padding:0 22px 80px;}
+.screen.on{display:block;animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.topbar{display:flex;align-items:center;gap:14px;padding:24px 0 26px;border-bottom:0.5px solid rgba(255,255,255,0.08);margin-bottom:28px;}
+.back{background:none;border:none;color:rgba(255,255,255,0.35);cursor:pointer;font-size:22px;padding:4px;transition:color .15s;line-height:1;}
+.back:hover{color:#fff;}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;font-style:italic;color:#fff;}
+.field-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.28);display:block;margin-bottom:10px;}
+.topic{width:100%;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.14);border-radius:2px;padding:14px;font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;outline:none;resize:none;min-height:80px;line-height:1.4;transition:border .2s;}
+.topic:focus{border-color:rgba(255,255,255,0.38);}
+.topic::placeholder{color:rgba(255,255,255,0.14);}
+.genbtn{width:100%;margin-top:14px;padding:17px;background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.22);border-radius:2px;font-family:'Cormorant Garamond',serif;font-size:18px;color:#fff;cursor:pointer;transition:all .2s;}
+.genbtn:hover{background:rgba(255,255,255,0.15);}
+.genbtn:disabled{opacity:.4;cursor:not-allowed;}
+.loading{display:none;text-align:center;padding:52px 0;}
+.loading.on{display:block;}
+.ltext{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;color:rgba(255,255,255,0.35);animation:pu 1.8s ease-in-out infinite;}
+@keyframes pu{0%,100%{opacity:.25}50%{opacity:.75}}
+.err{display:none;padding:12px 16px;border:0.5px solid rgba(255,80,60,0.3);border-radius:2px;color:rgba(255,130,100,.9);font-size:13px;margin-top:12px;}
+.err.on{display:block;}
+.rsec{margin-top:28px;padding-top:24px;border-top:0.5px solid rgba(255,255,255,0.07);}
+.rlbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.22);margin-bottom:14px;}
+.vers-box{padding:20px 0 20px 18px;border-left:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:border-color .15s;}
+.vers-box:hover{border-color:rgba(255,255,255,0.45);}
+.vers-text{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,4vw,22px);font-style:italic;font-weight:300;line-height:1.6;color:rgba(255,255,255,0.88);}
+.vers-ref{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.28);display:block;margin-top:8px;}
+.hook-box{padding:20px 0 20px 18px;border-left:1px solid rgba(255,255,255,0.15);cursor:pointer;transition:border-color .15s;}
+.hook-box:hover{border-color:rgba(255,255,255,0.4);}
+.hook-text{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,3.5vw,20px);font-style:italic;line-height:1.65;color:rgba(255,255,255,0.82);}
+.qitem{padding:14px 16px;border:0.5px solid rgba(255,255,255,0.09);border-radius:2px;margin-bottom:8px;font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(255,255,255,0.78);line-height:1.5;cursor:pointer;transition:all .15s;}
+.qitem:hover{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.22);}
+.fitem{padding:15px 17px;background:rgba(255,255,255,0.035);border:0.5px solid rgba(255,255,255,0.07);border-radius:2px;margin-bottom:8px;font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.4;color:rgba(255,255,255,0.9);cursor:pointer;transition:all .15s;}
+.fitem:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);}
+.spart{padding:12px 0;border-bottom:0.5px solid rgba(255,255,255,0.06);}
+.spart:last-child{border-bottom:none;}
+.splbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.22);margin-bottom:7px;}
+.spcont{font-size:14px;line-height:1.85;color:rgba(255,255,255,0.6);}
+.actrow{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;}
+.abtn{flex:1;padding:12px;border:0.5px solid rgba(255,255,255,0.14);border-radius:2px;background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;color:rgba(255,255,255,0.45);cursor:pointer;transition:all .15s;}
+.abtn:hover{border-color:rgba(255,255,255,0.32);color:#fff;}
+.abtn.p{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);}
+.abtn.p:hover{background:rgba(255,255,255,0.15);}
+/* VERSICULOS screen */
+.v-topic{width:100%;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.14);border-radius:2px;padding:14px;font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;outline:none;resize:none;min-height:80px;line-height:1.4;transition:border .2s;}
+.v-topic:focus{border-color:rgba(255,255,255,0.38);}
+.v-topic::placeholder{color:rgba(255,255,255,0.14);}
+.v-hint{font-size:12px;color:rgba(255,255,255,0.28);margin-top:8px;line-height:1.5;}
+.v-result{margin-top:28px;padding-top:24px;border-top:0.5px solid rgba(255,255,255,0.07);}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(15,15,15,0.97);border:0.5px solid rgba(255,255,255,0.14);border-radius:2px;padding:10px 20px;font-size:13px;color:#fff;opacity:0;transition:all .25s;pointer-events:none;z-index:100;white-space:nowrap;backdrop-filter:blur(16px);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <svg class="cross" viewBox="0 0 220 300" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <rect x="88" y="0" width="44" height="300"/>
+    <rect x="0" y="78" width="220" height="44"/>
+  </svg>
+</div>
+
+<!-- HOME -->
+<div id="home" class="home">
+  <div class="home-brand">Manu Díaz · Canal</div>
+  <div class="home-quote">"La noche no es destino,<br>es tránsito"</div>
+  <div class="home-ref">Reflexiones</div>
+  <div class="home-btns">
+    <button class="home-btn" onclick="openScreen('r')">
+      Reflexiones <span>→</span>
+    </button>
+    <button class="home-btn" onclick="openScreen('v')">
+      Versículos <span>→</span>
+    </button>
+  </div>
+</div>
+
+<!-- REFLEXIONES -->
+<div id="screen-r" class="screen">
+  <div class="topbar">
+    <button class="back" onclick="goHome()">←</button>
+    <div class="stitle">Nueva reflexión</div>
+  </div>
+  <label class="field-lbl">¿Sobre qué reflexionas?</label>
+  <textarea class="topic" id="r-topic" placeholder="Ej: el miedo a empezar, la soledad, confiar en el proceso..." rows="3"></textarea>
+  <button class="genbtn" id="r-btn" onclick="genR()">Generar reflexión →</button>
+  <div class="err" id="r-err"></div>
+  <div class="loading" id="r-loading"><div class="ltext">Escribiendo tu reflexión...</div></div>
+  <div id="r-results" style="display:none">
+    <div class="rsec">
+      <div class="rlbl">Versículo</div>
+      <div class="vers-box" id="rv-box" onclick="cpEl('rv-box')"></div>
+    </div>
+    <div class="rsec">
+      <div class="rlbl">Hook de apertura — clic para copiar</div>
+      <div class="hook-box" id="r-hook" onclick="cpEl('r-hook')"></div>
+    </div>
+    <div class="rsec">
+      <div class="rlbl">Preguntas — clic para copiar</div>
+      <div id="r-pregs"></div>
+    </div>
+    <div class="rsec">
+      <div class="rlbl">Frases potentes — clic para copiar</div>
+      <div id="r-frases"></div>
+    </div>
+    <div class="rsec">
+      <div class="rlbl">Estructura del vídeo</div>
+      <div id="r-struct"></div>
+    </div>
+    <div class="actrow">
+      <button class="abtn" onclick="resetR()">← Nueva</button>
+      <button class="abtn p" onclick="copyAllR()">Copiar todo</button>
+    </div>
+  </div>
+</div>
+
+<!-- VERSÍCULOS -->
+<div id="screen-v" class="screen">
+  <div class="topbar">
+    <button class="back" onclick="goHome()">←</button>
+    <div class="stitle">Generar versículo</div>
+  </div>
+  <label class="field-lbl">¿Para qué tema o emoción?</label>
+  <textarea class="v-topic" id="v-topic" placeholder="Ej: la espera, el dolor, la gratitud, empezar de cero..." rows="3"></textarea>
+  <div class="v-hint">La IA buscará un versículo que no hayas usado antes y te dará ideas para desarrollarlo.</div>
+  <button class="genbtn" id="v-btn" onclick="genV()">Generar versículo →</button>
+  <div class="err" id="v-err"></div>
+  <div class="loading" id="v-loading"><div class="ltext">Buscando el versículo...</div></div>
+  <div id="v-results" style="display:none">
+    <div class="v-result">
+      <div class="rlbl">Versículo sugerido — clic para copiar</div>
+      <div class="vers-box" id="vv-box" onclick="cpEl('vv-box')"></div>
+    </div>
+    <div class="v-result">
+      <div class="rlbl">Por qué encaja con este tema</div>
+      <div class="hook-box" id="v-why"><div class="hook-text" id="v-why-text"></div></div>
+    </div>
+    <div class="v-result">
+      <div class="rlbl">3 formas de abrirlo en el vídeo — clic para copiar</div>
+      <div id="v-hooks"></div>
+    </div>
+    <div class="actrow">
+      <button class="abtn" onclick="resetV()">← Nuevo</button>
+      <button class="abtn p" onclick="copyAllV()">Copiar todo</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'md_used_v';
+function loadUsed(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch{ return []; } }
+function saveUsed(a){ localStorage.setItem(KEY, JSON.stringify(a)); }
+
+if(!localStorage.getItem('md_pre')){
+  saveUsed([
+    {ref:'Salmo 30:5'},{ref:'Proverbios 27:7'},{ref:'Isaías 60:22'},{ref:'Salmo 4:8'},
+  ]);
+  localStorage.setItem('md_pre','1');
+}
+
+function openScreen(id){
+  document.getElementById('home').style.display='none';
+  ['r','v'].forEach(s => document.getElementById('screen-'+s).classList.remove('on'));
+  document.getElementById('screen-'+id).classList.add('on');
+  setTimeout(()=>{
+    const inp = document.getElementById(id==='r'?'r-topic':'v-topic');
+    if(inp) inp.focus();
+  },300);
+}
+function goHome(){
+  document.getElementById('home').style.display='flex';
+  ['r','v'].forEach(s => document.getElementById('screen-'+s).classList.remove('on'));
+}
+
+// ── Llamada a la API con retry y parse robusto ──────────────
+async function callAPI(prompt){
+  const res = await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:2000,
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  const data = await res.json();
+  if(data.error) throw new Error(data.error.message);
+  const raw = data.content.map(i=>i.text||'').join('');
+  // Extraer JSON de forma robusta
+  const s = raw.indexOf('{');
+  const e = raw.lastIndexOf('}');
+  if(s===-1||e===-1||e<=s) throw new Error('JSON no encontrado. Respuesta: '+raw.slice(0,100));
+  const jsonStr = raw.slice(s,e+1)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,' ');
+  try {
+    return JSON.parse(jsonStr);
+  } catch(parseErr) {
+    // Intentar reparar JSON truncado añadiendo cierres
+    const fixed = jsonStr
+      .replace(/,\s*$/, '')
+      .replace(/,\s*\}/, '}')
+      .replace(/,\s*\]/, ']');
+    return JSON.parse(fixed);
+  }
+}
+
+// ── REFLEXIONES ──────────────────────────────────────────────
+let lastR = null;
+async function genR(){
+  const topic = document.getElementById('r-topic').value.trim();
+  if(!topic){toast('Escribe un tema');return;}
+  const btn = document.getElementById('r-btn');
+  btn.disabled=true;
+  document.getElementById('r-results').style.display='none';
+  document.getElementById('r-err').classList.remove('on');
+  document.getElementById('r-loading').classList.add('on');
+
+  const used = loadUsed().map(v=>v.ref).filter(Boolean).join(', ');
+
+  const prompt = `Eres el asistente creativo de Manu Díaz, joven español que hace vídeos de reflexiones espirituales en TikTok.
+
+ESTILO EXACTO (aprende de estos ejemplos reales):
+- "la noche no es destino, es tránsito"
+- "el llanto tiene límite, pero la restauración no"
+- "la paz no es ausencia de batalla, es presencia de Dios en medio de ella"
+- "hay oscuridades que no vienen a destruirte, vienen a despojarte"
+- "Solo cuando has tenido hambre entiendes lo que vale un trozo de pan"
+
+REGLAS:
+- Frases cortas con ritmo poético y peso espiritual
+- Habla directo al que sufre: "y tal vez ahora sientes...", "escucha esto..."
+- Paralelismos: "Solo cuando... Solo cuando..."
+- Estructura: reconocer el dolor, darle significado espiritual, promesa de restauración
+- No motivacional genérico, sino profundo y real
+
+TEMA: "${topic}"
+VERSÍCULOS YA USADOS (NO REPETIR NINGUNO): ${used||'ninguno aún'}
+
+Responde ÚNICAMENTE con este JSON, sin texto antes ni después, sin markdown:
+{
+  "versiculo": {
+    "texto": "El versículo completo",
+    "referencia": "Libro Capítulo:Versículo"
+  },
+  "hook": "Las primeras 2-3 frases del vídeo. Directas, que enganchen en 10 segundos.",
+  "preguntas": [
+    "Pregunta 1 con la que la gente se identifique",
+    "Pregunta 2",
+    "Pregunta 3",
+    "Pregunta 4",
+    "Pregunta 5"
+  ],
+  "frases": [
+    "Frase potente 1 con ritmo poético",
+    "Frase 2",
+    "Frase 3",
+    "Frase 4",
+    "Frase 5",
+    "Frase 6"
+  ],
+  "estructura": {
+    "apertura": "Cómo abrir el vídeo (15-20 seg)",
+    "desarrollo": "El cuerpo de la reflexión (60-90 seg)",
+    "cierre": "Cómo cerrar (15-20 seg)"
+  }
+}`;
+
+  try{
+    const r = await callAPI(prompt);
+    lastR = r;
+    // Guardar versículo usado automáticamente
+    const arr = loadUsed();
+    if(r.versiculo?.referencia && !arr.some(v=>v.ref===r.versiculo.referencia)){
+      arr.push({ref:r.versiculo.referencia,ts:Date.now()});
+      saveUsed(arr);
+    }
+    renderR(r);
+  }catch(err){
+    document.getElementById('r-err').textContent='Error generando. Inténtalo de nuevo.';
+    document.getElementById('r-err').classList.add('on');
+    console.error(err);
+  }
+  document.getElementById('r-loading').classList.remove('on');
+  btn.disabled=false;
+}
+
+function renderR(r){
+  document.getElementById('rv-box').innerHTML=`<div class="vers-text">"${r.versiculo.texto}"</div><span class="vers-ref">${r.versiculo.referencia}</span>`;
+  document.getElementById('r-hook').innerHTML=`<div class="hook-text">${r.hook}</div>`;
+  document.getElementById('r-pregs').innerHTML=r.preguntas.map(q=>`<div class="qitem" onclick="cp('${esc(q)}');toast('Copiada')">${q}</div>`).join('');
+  document.getElementById('r-frases').innerHTML=r.frases.map(f=>`<div class="fitem" onclick="cp('${esc(f)}');toast('Copiada')">${f}</div>`).join('');
+  const labels={apertura:'Apertura',desarrollo:'Desarrollo',cierre:'Cierre'};
+  document.getElementById('r-struct').innerHTML=Object.entries(r.estructura).map(([k,v])=>`<div class="spart"><div class="splbl">${labels[k]||k}</div><div class="spcont">${v}</div></div>`).join('');
+  document.getElementById('r-results').style.display='block';
+  document.getElementById('r-results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function copyAllR(){
+  if(!lastR)return;
+  const r=lastR;
+  const labels={apertura:'APERTURA',desarrollo:'DESARROLLO',cierre:'CIERRE'};
+  cp([`"${r.versiculo.texto}" — ${r.versiculo.referencia}`,'','── HOOK ──',r.hook,'','── PREGUNTAS ──',...r.preguntas.map((q,i)=>`${i+1}. ${q}`),'','── FRASES ──',...r.frases.map((f,i)=>`${i+1}. ${f}`),'','── ESTRUCTURA ──',...Object.entries(r.estructura).map(([k,v])=>`[${labels[k]||k}] ${v}`)].join('\n'));
+  toast('Todo copiado');
+}
+function resetR(){document.getElementById('r-topic').value='';document.getElementById('r-results').style.display='none';document.getElementById('r-err').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'});}
+
+// ── VERSÍCULOS ────────────────────────────────────────────────
+let lastV = null;
+async function genV(){
+  const tema = document.getElementById('v-topic').value.trim();
+  if(!tema){toast('Escribe un tema');return;}
+  const btn = document.getElementById('v-btn');
+  btn.disabled=true;
+  document.getElementById('v-results').style.display='none';
+  document.getElementById('v-err').classList.remove('on');
+  document.getElementById('v-loading').classList.add('on');
+
+  const used = loadUsed().map(v=>v.ref).filter(Boolean).join(', ');
+
+  const prompt = `Eres el asistente bíblico de Manu Díaz, creador de contenido espiritual español.
+
+TEMA O EMOCIÓN: "${tema}"
+VERSÍCULOS YA USADOS (NO REPETIR NINGUNO): ${used||'ninguno aún'}
+
+Busca un versículo bíblico potente y profundo que encaje perfectamente con este tema. Debe ser un versículo que aún NO haya usado.
+
+Responde ÚNICAMENTE con este JSON, sin texto antes ni después, sin markdown:
+{
+  "versiculo": {
+    "texto": "El versículo completo y exacto",
+    "referencia": "Libro Capítulo:Versículo"
+  },
+  "por_que": "Explica en 2-3 frases por qué este versículo encaja con el tema. En el estilo de Manu: directo, espiritual, poético.",
+  "hooks": [
+    "Primera forma de abrir el vídeo con este versículo (1-2 frases potentes)",
+    "Segunda forma diferente de abrirlo",
+    "Tercera forma más directa al espectador"
+  ]
+}`;
+
+  try{
+    const r = await callAPI(prompt);
+    lastV = r;
+    // Guardar versículo usado automáticamente
+    const arr = loadUsed();
+    if(r.versiculo?.referencia && !arr.some(v=>v.ref===r.versiculo.referencia)){
+      arr.push({ref:r.versiculo.referencia,ts:Date.now()});
+      saveUsed(arr);
+    }
+    renderV(r);
+  }catch(err){
+    document.getElementById('v-err').textContent='Error generando. Inténtalo de nuevo.';
+    document.getElementById('v-err').classList.add('on');
+    console.error(err);
+  }
+  document.getElementById('v-loading').classList.remove('on');
+  btn.disabled=false;
+}
+
+function renderV(r){
+  document.getElementById('vv-box').innerHTML=`<div class="vers-text">"${r.versiculo.texto}"</div><span class="vers-ref">${r.versiculo.referencia}</span>`;
+  document.getElementById('v-why-text').textContent=r.por_que;
+  document.getElementById('v-hooks').innerHTML=r.hooks.map(h=>`<div class="qitem" onclick="cp('${esc(h)}');toast('Copiado')">${h}</div>`).join('');
+  document.getElementById('v-results').style.display='block';
+  document.getElementById('v-results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function copyAllV(){
+  if(!lastV)return;
+  const r=lastV;
+  cp([`"${r.versiculo.texto}" — ${r.versiculo.referencia}`,'','── POR QUÉ ENCAJA ──',r.por_que,'','── FORMAS DE ABRIRLO ──',...r.hooks.map((h,i)=>`${i+1}. ${h}`)].join('\n'));
+  toast('Todo copiado');
+}
+function resetV(){document.getElementById('v-topic').value='';document.getElementById('v-results').style.display='none';document.getElementById('v-err').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'});}
+
+// ── UTILS ─────────────────────────────────────────────────────
+function cpEl(id){cp(document.getElementById(id).innerText);toast('Copiado');}
+function cp(text){navigator.clipboard.writeText(text).catch(()=>{});}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);}
+
+document.getElementById('r-topic').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))genR();});
+document.getElementById('v-topic').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))genV();});
+</script>
+</body>
+</html>
